@@ -1,1 +1,430 @@
 
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#100b20">
+  <meta name="description" content="QuizArena - Learn. Play. Compete. Download the free Android quiz game.">
+  <title>QuizArena | Learn. Play. Compete.</title>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: Arial, sans-serif;
+      background: #100b20;
+      color: #ffffff;
+      line-height: 1.6;
+    }
+
+    .container {
+      width: 90%;
+      max-width: 1100px;
+      margin: auto;
+    }
+
+    header {
+      padding: 20px 0;
+      border-bottom: 1px solid #302346;
+    }
+
+    nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo {
+      font-size: 25px;
+      font-weight: bold;
+      color: #ffffff;
+    }
+
+    .logo span {
+      color: #35e0e8;
+    }
+
+    .nav-links a {
+      color: #c9bfdc;
+      text-decoration: none;
+      margin-left: 20px;
+      font-size: 14px;
+    }
+
+    .hero {
+      text-align: center;
+      padding: 90px 15px 75px;
+    }
+
+    .tag {
+      display: inline-block;
+      background: #281a43;
+      color: #35e0e8;
+      padding: 8px 17px;
+      border-radius: 30px;
+      font-size: 13px;
+      margin-bottom: 25px;
+    }
+
+    .hero h1 {
+      font-size: clamp(36px, 7vw, 65px);
+      line-height: 1.15;
+      margin-bottom: 20px;
+    }
+
+    .hero h1 span {
+      color: #35e0e8;
+    }
+
+    .hero p {
+      color: #c5badb;
+      max-width: 650px;
+      margin: auto;
+      font-size: 17px;
+    }
+
+    .button {
+      display: inline-block;
+      background: #762eff;
+      color: #ffffff;
+      text-decoration: none;
+      padding: 15px 28px;
+      border-radius: 12px;
+      font-weight: bold;
+      margin: 25px 8px 0;
+      transition: 0.2s;
+    }
+
+    .button:hover {
+      background: #5d20d5;
+      transform: translateY(-2px);
+    }
+
+    .button.secondary {
+      background: #29203b;
+      border: 1px solid #55436f;
+    }
+
+    .small-text {
+      color: #a99cbd;
+      font-size: 13px;
+      margin-top: 15px;
+    }
+
+    section {
+      padding: 55px 0;
+    }
+
+    .section-title {
+      text-align: center;
+      font-size: 32px;
+      margin-bottom: 12px;
+    }
+
+    .section-description {
+      text-align: center;
+      color: #bdb2d2;
+      margin-bottom: 35px;
+    }
+
+    .features {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 18px;
+    }
+
+    .feature {
+      background: #21183a;
+      border: 1px solid #403254;
+      padding: 25px 18px;
+      border-radius: 17px;
+    }
+
+    .feature .icon {
+      font-size: 35px;
+      margin-bottom: 12px;
+    }
+
+    .feature h3 {
+      margin-bottom: 8px;
+      font-size: 19px;
+    }
+
+    .feature p {
+      color: #bdb2d2;
+      font-size: 14px;
+    }
+
+    .download-box {
+      background: linear-gradient(135deg, #29194a, #17243a);
+      border: 1px solid #5b467e;
+      border-radius: 22px;
+      text-align: center;
+      padding: 45px 20px;
+    }
+
+    .download-box p {
+      color: #c5badb;
+      margin-top: 12px;
+    }
+
+    .steps {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+
+    .step {
+      background: #21183a;
+      border: 1px solid #403254;
+      padding: 22px;
+      border-radius: 15px;
+    }
+
+    .step h3 {
+      margin: 10px 0;
+    }
+
+    .step p {
+      color: #bdb2d2;
+      font-size: 14px;
+    }
+
+    footer {
+      border-top: 1px solid #403254;
+      text-align: center;
+      padding: 30px 15px;
+      color: #a99cbd;
+      font-size: 13px;
+      margin-top: 40px;
+    }
+
+    footer a {
+      color: #35e0e8;
+      text-decoration: none;
+    }
+
+    @media(max-width: 750px) {
+      .features {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .steps {
+        grid-template-columns: 1fr;
+      }
+
+      .nav-links {
+        display: none;
+      }
+
+      .hero {
+        padding-top: 65px;
+      }
+    }
+
+    @media(max-width: 430px) {
+      .features {
+        grid-template-columns: 1fr;
+      }
+
+      .hero h1 {
+        font-size: 38px;
+      }
+
+      .button {
+        display: block;
+        margin: 15px auto 0;
+        max-width: 280px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+<header>
+  <div class="container">
+    <nav>
+      <div class="logo">⚡ Quiz<span>Arena</span></div>
+
+      <div class="nav-links">
+        <a href="#features">Features</a>
+        <a href="#download">Download</a>
+        <a href="#install">Install Guide</a>
+      </div>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+  <section class="hero">
+    <div class="container">
+
+      <div class="tag">FREE ANDROID QUIZ GAME</div>
+
+      <h1>
+        Ready to Challenge<br>
+        <span>Your Brain?</span>
+      </h1>
+
+      <p>
+        বন্ধুদের সঙ্গে খেলো, নিজের জ্ঞান যাচাই করো
+        এবং প্রতিটি রাউন্ডে নতুন কিছু শেখো।
+        Solo ও Multiplayer Quiz Experience একসঙ্গে।
+      </p>
+
+      <a class="button"
+         href="https://github.com/Systemerror-CSB/QuizArena-Downloads/releases/latest">
+         ⬇ DOWNLOAD APK
+      </a>
+
+      <a class="button secondary" href="#features">
+        Explore Features
+      </a>
+
+      <div class="small-text">
+        Android • Free Download • QuizArena
+      </div>
+
+    </div>
+  </section>
+
+  <section id="features">
+    <div class="container">
+
+      <h2 class="section-title">Explore QuizArena</h2>
+
+      <p class="section-description">
+        Challenge Your Mind. Improve Your Knowledge.
+      </p>
+
+      <div class="features">
+
+        <div class="feature">
+          <div class="icon">🧠</div>
+          <h3>Brain Battle</h3>
+          <p>
+            ধাঁধা, বুদ্ধির খেলা এবং মজার প্রশ্নে
+            নিজের দক্ষতা যাচাই করো।
+          </p>
+        </div>
+
+        <div class="feature">
+          <div class="icon">📚</div>
+          <h3>Study Battle</h3>
+          <p>
+            শিক্ষামূলক কুইজের মাধ্যমে
+            জ্ঞান ও প্রস্তুতি যাচাই করো।
+          </p>
+        </div>
+
+        <div class="feature">
+          <div class="icon">👥</div>
+          <h3>Multiplayer</h3>
+          <p>
+            বন্ধুদের সঙ্গে গেম রুম তৈরি করে
+            প্রতিযোগিতায় অংশ নাও।
+          </p>
+        </div>
+
+        <div class="feature">
+          <div class="icon">🏆</div>
+          <h3>Leaderboard</h3>
+          <p>
+            স্কোর ও ফলাফলের মাধ্যমে
+            নিজের অগ্রগতি দেখো।
+          </p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <section id="download">
+    <div class="container">
+
+      <div class="download-box">
+
+        <h2 class="section-title">Start Playing Today!</h2>
+
+        <p>
+          Download QuizArena for Android.
+          Play, Learn and Compete with Friends.
+        </p>
+
+        <a class="button"
+           href="https://github.com/Systemerror-CSB/QuizArena-Downloads/releases/latest">
+           ⬇ Get QuizArena APK
+        </a>
+
+        <p class="small-text">
+          Free Android Application
+        </p>
+
+      </div>
+    </div>
+  </section>
+
+  <section id="install">
+    <div class="container">
+
+      <h2 class="section-title">How to Install?</h2>
+
+      <p class="section-description">
+        মাত্র তিনটি ধাপে QuizArena ইনস্টল করো।
+      </p>
+
+      <div class="steps">
+
+        <div class="step">
+          <h3>01. Download</h3>
+          <p>
+            Download APK বাটনে চাপ দিয়ে
+            সর্বশেষ APK ডাউনলোড করো।
+          </p>
+        </div>
+
+        <div class="step">
+          <h3>02. Allow Installation</h3>
+          <p>
+            প্রয়োজনে Android Settings থেকে
+            APK ইনস্টল করার অনুমতি দাও।
+          </p>
+        </div>
+
+        <div class="step">
+          <h3>03. Install & Play</h3>
+          <p>
+            APK ইনস্টল করে QuizArena
+            খেলা শুরু করো।
+          </p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <p>© 2026 QuizArena. All Rights Reserved.</p>
+  <p>Learn. Play. Compete.</p>
+  <p>
+    <a href="https://github.com/Systemerror-CSB/QuizArena-Downloads">
+      GitHub Repository
+    </a>
+  </p>
+</footer>
+
+</body>
+</html>
